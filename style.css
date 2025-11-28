@@ -1,0 +1,153 @@
+:root {
+    --terminal-bg: #0a0a0a;
+    --terminal-text: #33ff00;
+    --terminal-glow: #33ff0080;
+    --scanline-color: rgba(51, 255, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--terminal-bg);
+    color: var(--terminal-text);
+    font-family: 'Courier New', Courier, monospace;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-shadow: 0 0 5px var(--terminal-glow);
+}
+
+.terminal {
+    width: 100%;
+    max-width: 800px;
+    height: 90vh;
+    border: 2px solid var(--terminal-text);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: radial-gradient(circle, #111 0%, #000 100%);
+    box-shadow: 0 0 20px var(--terminal-glow), inset 0 0 20px var(--terminal-glow);
+}
+
+/* Scanline effect */
+.terminal::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+.header {
+    text-align: center;
+    border-bottom: 1px solid var(--terminal-text);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2em;
+    letter-spacing: 2px;
+}
+
+.output-area {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding-right: 10px;
+}
+
+.output-area p {
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+.input-area {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--terminal-text);
+    padding-top: 10px;
+}
+
+.prompt {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+input[type="text"] {
+    background: transparent;
+    border: none;
+    color: var(--terminal-text);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2em;
+    flex-grow: 1;
+    outline: none;
+    text-shadow: 0 0 5px var(--terminal-glow);
+    text-transform: uppercase;
+}
+
+.status-bar {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--terminal-text);
+}
+
+/* Animations */
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.2em;
+    background-color: var(--terminal-text);
+    animation: blink 1s step-end infinite;
+}
+
+.success {
+    color: #ffff00;
+    /* Yellow for success/launch */
+    text-shadow: 0 0 10px #ffff00;
+}
+
+.error {
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff0000;
+}
